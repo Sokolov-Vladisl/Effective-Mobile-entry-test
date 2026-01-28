@@ -1,0 +1,35 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bankdb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+  liquibase:
+    change-log: classpath:db/migration/master.yaml
+    enabled: true
+
+app:
+  jwt:
+    secret: bank-card-management-system-secret-key-2024-jwt-token
+    expiration: 86400000 # 24 часа в миллисекундах (24x60x60x1000)
+  encryption:
+    key: bank-encryption-key-32-chars-12345678
+    algorithm: AES/CBC/PKCS5Padding
+
+logging:
+  level:
+    com.example.bankcards: DEBUG
+    org.springframework.security: DEBUG
